@@ -1,0 +1,18 @@
+*,
+* ::before,
+* ::after {
+  box-sizing: border-box;
+  /* 내용물 영역과 패딩값을 더한 값이 80rem 이어야 하는데 이 코드를 작성하지 않으면 내용물 영역 1280 + 패딩 값 2.5rem 영역이 따로 존재함  */
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  margin: 0;
+}
+
+img {
+  display: block;
+  /* width: 100%; 다른 작은 이미지들까지 커지는 안 좋은 현상이 나타남 */
+  max-width: 100%; /* 큰 이미지는 줄어들고, 작은 이미지들은 유지함 */
+}

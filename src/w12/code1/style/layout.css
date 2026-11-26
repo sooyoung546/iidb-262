@@ -1,0 +1,58 @@
+:root {
+  --base: 1rem;
+  --mult: 1.25;
+  --fs--2: calc(var(--base) * pow(var(--mult), -2));
+  --fs--1: calc(var(--base) * pow(var(--mult), -1));
+  --fs-0: calc(var(--base) * pow(var(--mult), 0));
+  --fs-1: calc(var(--base) * pow(var(--mult), 1));
+  --fs-2: calc(var(--base) * pow(var(--mult), 2));
+  --fs-3: calc(var(--base) * pow(var(--mult), 3));
+  --fs-4: calc(var(--base) * pow(var(--mult), 4));
+}
+
+body {
+  font-size: var(--fs-0);
+  /* 위에 root 변수내용만 바꾸면 전체 내용이 바뀌어 효율적임 */
+}
+
+h1 {
+  font-size: var(--fs-4);
+}
+h2 {
+  font-size: var(--fs-3);
+}
+h3 {
+  font-size: var(--fs-2);
+}
+h4 {
+  font-size: var(--fs-1);
+}
+
+.flow > *:has(+ *) {
+  margin-block-end: 1em;
+}
+
+/* .flow > * + * {
+  margin-block-start: 1em;
+} */
+
+.wrapper {
+  max-width: 80rem; /* 이 값을 width를 사용해 고정값으로 넣으면 화면을 줄였을 때 안의 내용이 잘려나감 */
+  margin-inline: auto; /* 좌우에 대한 마진 값 - 화면이 늘어났을 때 늘어나는 여백 */
+  padding-inline: 2.5rem; /* 화면이 줄어들었을 요소들이 화면에 꽉차지 않도록 막아주는 여백 */
+
+  > img {
+    /* wrapper 직계 후손만 적용 */
+    margin-inline: auto; /* 가운데 정렬 */
+  }
+}
+
+.yt {
+  --ratio-w: attr(data-width type(<number>), 16);
+  --ratio-h: attr(data-height type(<number>), 9);
+
+  display: block; /* inline 속성을 가진 요소는 margin-inline이 적용되지 않아서 block으로 적용해야함 */
+  margin-inline: auto;
+  aspect-ratio: var(--ratio-w) / var(--ratio-h);
+  max-width: 100%; /* 이미지와 동일하게 화질 깨짐을 방지하기 위해서 width가 아닌 max-width 사용, html에서 너비 사이즈 고정값을 입력하고 그 안에서 css가 작용함*/
+}
