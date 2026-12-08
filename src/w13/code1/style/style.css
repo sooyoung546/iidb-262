@@ -20,7 +20,13 @@ h4 {
   font-size: var(--fs-1);
 }
 
+.flow {
+  --flow-gy: 2em;
+}
+
 .wrapper {
+  --wrapper-w-mx: 60rem;
+  --wrapper-px: 5rem;
   > img {
     margin-inline: auto;
   }
